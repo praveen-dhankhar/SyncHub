@@ -1,4 +1,4 @@
-import { GEMINI_FLASH_MODEL, genAI, isGeminiConfigured } from "./gemini.js";
+import { chatJson, isLlmConfigured } from "./llm.js";
 
 export type MeetingSummaryData = {
   summary: string;
@@ -21,16 +21,14 @@ export async function generateMeetingSummaryData(
     };
   }
 
-  if (!isGeminiConfigured()) {
+  if (!isLlmConfigured()) {
     return {
-      summary: "AI summary requires a Gemini API key. Add your key to backend/.env",
-      keyPoints: ["Configure GEMINI_API_KEY in .env to enable AI summaries"],
-      actionItems: ["Get a free API key from https://aistudio.google.com/apikey"],
+      summary: "AI summary requires an NVIDIA API key. Add NVIDIA_API_KEY to backend/.env",
+      keyPoints: ["Configure NVIDIA_API_KEY in .env to enable AI summaries"],
+      actionItems: ["Get a free API key from https://build.nvidia.com"],
       decisions: [],
     };
   }
-
-  const model = genAI.getGenerativeModel({ model: GEMINI_FLASH_MODEL });
 
   const prompt = `You are a professional meeting summarizer. Analyze this meeting transcript and provide a structured summary.
 
@@ -57,20 +55,7 @@ Rules:
 - If no action items or decisions are clear, return empty arrays
 - Return ONLY the JSON object, no markdown or extra text`;
 
-  const result = await model.generateContent(prompt);
-  const text = result.response.text().trim();
-  const match = text.match(/\{[\s\S]*\}/);
-
-  if (!match) {
-    return {
-      summary: text.slice(0, 500),
-      keyPoints: [],
-      actionItems: [],
-      decisions: [],
-    };
-  }
-
-  return normalizeSummary(JSON.parse(match[0]));
+  return normalizeSummary(await chatJson(prompt));
 }
 
 export function normalizeSummary(raw: unknown): MeetingSummaryData {

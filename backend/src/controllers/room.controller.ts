@@ -349,7 +349,7 @@ export const endRoom = async (req: Request, res: Response) => {
     // against double-submit (double-click, client retry after a slow AI
     // summary call): `updateMany` with `isActive: true` only matches for
     // whichever request gets there first, so only that request runs the
-    // expensive finalization pipeline (Gemini action items + embeddings)
+    // expensive finalization pipeline (LLM action items + embeddings)
     // below. A second concurrent call sees endedCount === 0 and just
     // returns the already-finalized state instead of redoing the work.
     const [{ count: endedCount }] = await prisma.$transaction([

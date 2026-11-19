@@ -13,6 +13,7 @@ export type RetrievedChunk = {
   chunkStartMs: number | null;
   chunkEndMs: number | null;
   primarySpeaker?: string | null;
+  meetingDate?: Date | null;
   distance?: number;
 };
 
@@ -34,12 +35,6 @@ type RawActionItem = {
   owner?: unknown;
   due_date?: unknown;
   confidence?: unknown;
-};
-
-type RawRagCitation = {
-  room_id?: unknown;
-  chunk_start_ms?: unknown;
-  chunk_end_ms?: unknown;
 };
 
 export function transformActionItemOutput(raw: unknown): NormalizedActionItem[] {
@@ -72,29 +67,6 @@ export function transformActionItemOutput(raw: unknown): NormalizedActionItem[] 
   return normalized;
 }
 
-export function transformRagAnswerOutput(raw: unknown, retrievedChunks: RetrievedChunk[]): NormalizedRagAnswer {
-  const fallback: NormalizedRagAnswer = {
-    answer: "I could not find that in your meeting history.",
-    citations: [],
-  };
-
-  if (!raw || typeof raw !== "object") return fallback;
-
-  const answer = typeof (raw as { answer?: unknown }).answer === "string"
-    ? (raw as { answer: string }).answer.trim()
-    : "";
-
-  const rawCitations = (raw as { citations?: unknown }).citations;
-  const citations = Array.isArray(rawCitations)
-    ? validateCitations(rawCitations as RawRagCitation[], retrievedChunks)
-    : [];
-
-  return {
-    answer: answer || fallback.answer,
-    citations,
-  };
-}
-
 export function validateEmbeddingVector(vector: unknown, dimensions: number): number[] {
   if (!Array.isArray(vector) || vector.length !== dimensions) {
     throw new Error(`Expected ${dimensions}-dimension embedding`);
@@ -119,51 +91,6 @@ export function formatPgVector(vector: number[]): string {
   return `[${safeVector.join(",")}]`;
 }
 
-function validateCitations(rawCitations: RawRagCitation[], retrievedChunks: RetrievedChunk[]) {
-  const byExactKey = new Map<string, RetrievedChunk>();
-  const chunksByRoom = new Map<string, RetrievedChunk[]>();
-
-  for (const chunk of retrievedChunks) {
-    byExactKey.set(citationKey(chunk.roomId, chunk.chunkStartMs, chunk.chunkEndMs), chunk);
-    const list = chunksByRoom.get(chunk.roomId) ?? [];
-    list.push(chunk);
-    chunksByRoom.set(chunk.roomId, list);
-  }
-
-  const citations: NormalizedCitation[] = [];
-  const seen = new Set<string>();
-
-  for (const citation of rawCitations) {
-    if (!citation || typeof citation !== "object") continue;
-    if (typeof citation.room_id !== "string") continue;
-
-    const roomId = citation.room_id;
-    const startMs = nullableFiniteInteger(citation.chunk_start_ms);
-    const endMs = nullableFiniteInteger(citation.chunk_end_ms);
-
-    let chunk = byExactKey.get(citationKey(roomId, startMs, endMs));
-    if (!chunk && startMs === null && endMs === null) {
-      const sameRoom = chunksByRoom.get(roomId);
-      if (sameRoom?.length === 1) chunk = sameRoom[0];
-    }
-    if (!chunk) continue;
-
-    const key = citationKey(chunk.roomId, chunk.chunkStartMs, chunk.chunkEndMs);
-    if (seen.has(key)) continue;
-    seen.add(key);
-
-    citations.push({
-      roomId: chunk.roomId,
-      roomName: chunk.roomName || "Meeting",
-      chunkStartMs: chunk.chunkStartMs,
-      chunkEndMs: chunk.chunkEndMs,
-      snippet: createSnippet(chunk.chunkText),
-    });
-  }
-
-  return citations;
-}
-
 function normalizeConfidence(value: unknown): number | null {
   if (typeof value !== "number" || !Number.isFinite(value)) return null;
   if (value < 0) return 0;
@@ -182,18 +109,62 @@ function parseNullableDate(value: unknown): Date | null {
   return Number.isFinite(parsed.getTime()) ? parsed : null;
 }
 
-function nullableFiniteInteger(value: unknown): number | null {
-  if (value === null || value === undefined) return null;
-  if (typeof value !== "number" || !Number.isFinite(value)) return null;
-  return Math.trunc(value);
-}
-
-function citationKey(roomId: string, startMs: number | null, endMs: number | null) {
-  return `${roomId}:${startMs ?? "null"}:${endMs ?? "null"}`;
-}
-
-function createSnippet(text: string, maxLength = 240) {
+export function createSnippet(text: string, maxLength = 240) {
   const compact = text.replace(/\s+/g, " ").trim();
   if (compact.length <= maxLength) return compact;
   return `${compact.slice(0, maxLength - 1).trim()}...`;
+}
+
+export type ChatTurn = { role: "user" | "model"; text: string };
+
+/**
+ * Client-supplied conversation history is untrusted: keep the last few
+ * well-formed turns, cap their size, and enforce user/model alternation
+ * starting with a user turn and ending with a model turn (the new question
+ * is sent separately), so roles in the chat history stay well-formed.
+ */
+export function sanitizeHistory(raw: unknown, maxTurns = 10, maxChars = 4_000): ChatTurn[] {
+  if (!Array.isArray(raw)) return [];
+
+  const turns: ChatTurn[] = [];
+  for (const item of raw.slice(-maxTurns)) {
+    const role = item?.role;
+    const text = typeof item?.text === "string" ? item.text.trim().slice(0, maxChars) : "";
+    if ((role !== "user" && role !== "model") || !text) continue;
+    const expected = turns.length === 0 || turns[turns.length - 1].role === "model" ? "user" : "model";
+    if (role !== expected) continue;
+    turns.push({ role, text });
+  }
+
+  if (turns[turns.length - 1]?.role === "user") turns.pop();
+  return turns;
+}
+
+export const NOT_FOUND_ANSWER = "I could not find that in your meeting history.";
+
+/**
+ * The agent cites tool results with refs like [c3] or [c1, c4]. Only refs the
+ * tools actually handed out become citations (the model can't invent
+ * sources); markers are renumbered [1], [2]... in citation order, unknown
+ * refs are dropped.
+ */
+export function resolveCitationRefs(text: string, refs: Map<string, NormalizedCitation>): NormalizedRagAnswer {
+  const citations: NormalizedCitation[] = [];
+  const numberOf = new Map<string, number>();
+
+  const answer = text.replace(/\s*\[(c\d+(?:\s*,\s*c\d+)*)\]/g, (_match, group: string) => {
+    const numbers: number[] = [];
+    for (const ref of group.split(/\s*,\s*/)) {
+      const citation = refs.get(ref);
+      if (!citation) continue;
+      if (!numberOf.has(ref)) {
+        citations.push(citation);
+        numberOf.set(ref, citations.length);
+      }
+      numbers.push(numberOf.get(ref)!);
+    }
+    return numbers.length ? ` ${[...new Set(numbers)].map((n) => `[${n}]`).join("")}` : "";
+  }).trim();
+
+  return { answer: answer || NOT_FOUND_ANSWER, citations };
 }

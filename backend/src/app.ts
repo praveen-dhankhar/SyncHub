@@ -118,7 +118,7 @@ const authLimiter = rateLimit({
   message: { message: "Too many login attempts, please try again in 15 minutes." },
 });
 
-// AI limiter: 20 requests per minute (prevent Gemini API abuse)
+// AI limiter: 20 requests per minute (prevent LLM API abuse)
 const aiLimiter = rateLimit({
   windowMs: 60 * 1000,       // 1 minute
   max: 20,

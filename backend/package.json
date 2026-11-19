@@ -9,7 +9,9 @@
     "prebuild": "prisma generate",
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test src/ai/__tests__/*.test.ts"
+    "test": "node --import tsx --test src/ai/__tests__/*.test.ts",
+    "eval": "tsx src/ai/evals/run.ts",
+    "reembed": "tsx src/scripts/reembed.ts"
   },
   "type": "module",
   "keywords": [],
@@ -34,7 +36,6 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.24.1",
     "@prisma/adapter-pg": "^7.2.0",
     "@prisma/client": "^7.2.0",
     "bcrypt": "^6.0.0",
@@ -50,6 +51,7 @@
     "morgan": "^1.10.1",
     "nodemailer": "^9.0.3",
     "pg": "^8.16.3",
-    "ws": "^8.18.3"
+    "ws": "^8.18.3",
+    "zod": "^4.6.7"
   }
 }

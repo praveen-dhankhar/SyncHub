@@ -1,30 +1,24 @@
-import { TaskType } from "@google/generative-ai";
 import { randomUUID } from "crypto";
 import { prisma } from "../lib/prisma.js";
 import { chunkTranscript, type TranscriptChunk } from "./chunker.js";
-import { EMBEDDING_DIMENSIONS, GEMINI_EMBEDDING_MODEL, genAI, isGeminiConfigured } from "./gemini.js";
+import { EMBEDDING_DIMENSIONS, embed } from "./llm.js";
 import { formatPgVector, validateEmbeddingVector } from "./validation.js";
 
-export async function embedTexts(texts: string[], taskType: TaskType): Promise<number[][]> {
+// ~300 words stays under ~600 embedding tokens once timestamps are stripped.
+// The hosted nemotron-3.5-embed-8b intermittently returns HTTP 500 above
+// ~650 tokens (measured 2026-11-19), so chunks stay below that.
+const CHUNK_WORDS = 300;
+const OVERLAP_WORDS = 40;
+
+export async function embedTexts(texts: string[], kind: "query" | "document"): Promise<number[][]> {
   const cleanTexts = texts.map((text) => text.trim()).filter(Boolean);
   if (cleanTexts.length === 0) return [];
-  if (!isGeminiConfigured()) {
-    throw new Error("Gemini is not configured");
-  }
-
-  const model = genAI.getGenerativeModel({ model: GEMINI_EMBEDDING_MODEL });
-  const response = await model.batchEmbedContents({
-    requests: cleanTexts.map((text) => ({
-      content: { role: "user", parts: [{ text }] },
-      taskType,
-    })),
-  });
-
-  return response.embeddings.map((embedding) => validateEmbeddingVector(embedding.values, EMBEDDING_DIMENSIONS));
+  const vectors = await embed(cleanTexts, kind === "query" ? "query" : "passage");
+  return vectors.map((vector) => validateEmbeddingVector(vector, EMBEDDING_DIMENSIONS));
 }
 
 export async function embedQuery(query: string): Promise<number[]> {
-  const embeddings = await embedTexts([query], TaskType.RETRIEVAL_QUERY);
+  const embeddings = await embedTexts([query], "query");
   const embedding = embeddings[0];
   if (!embedding) throw new Error("Failed to generate query embedding");
   return embedding;
@@ -37,7 +31,7 @@ export async function replaceRoomEmbeddings(roomId: string, transcript: string, 
     return 0;
   }
 
-  const embeddings = await embedTexts(chunks.map((chunk) => chunk.chunkText), TaskType.RETRIEVAL_DOCUMENT);
+  const embeddings = await embedTexts(chunks.map((chunk) => textForEmbedding(chunk.chunkText)), "document");
   if (embeddings.length !== chunks.length) {
     throw new Error("Embedding count mismatch");
   }
@@ -65,5 +59,14 @@ export function buildMeetingChunks(transcript: string, summary?: string | null):
   const parts: string[] = [];
   if (summary?.trim()) parts.push(`[0:00] Summary: ${summary.trim()}`);
   if (transcript.trim()) parts.push(transcript.trim());
-  return chunkTranscript(parts.join("\n"), 500, 50);
+  return chunkTranscript(parts.join("\n"), CHUNK_WORDS, OVERLAP_WORDS);
+}
+
+/**
+ * "[1:20-1:40] Aarav: ..." -> "Aarav: ...". Timestamps carry no meaning for
+ * semantic search but cost ~35% of tokens. The stored chunk keeps them (FTS,
+ * citations, agent context); only the embedding input drops them.
+ */
+export function textForEmbedding(chunkText: string) {
+  return chunkText.replace(/^\[[^\]]*\]\s*/gm, "");
 }
