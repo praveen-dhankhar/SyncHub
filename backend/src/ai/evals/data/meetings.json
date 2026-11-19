@@ -1,0 +1,693 @@
+[
+  {
+    "id": "m1",
+    "name": "Robotics Club - Hackathon Planning #1",
+    "date": "2026-10-07",
+    "lines": [
+      "Aarav: Okay everyone, let's get started. This is the first planning meeting for the hackathon, and I want us to leave with owners for every major piece.",
+      "Aarav: Quick recap for anyone new. We are calling it BuildSprint 2026, and the plan is a 24-hour hackathon on November 22 and 23.",
+      "Kabir: For the venue, I'm looking at Seminar Hall B. It seats about 120 people and has enough power sockets along the walls.",
+      "Aarav: Is it confirmed or just tentative?",
+      "Kabir: Tentative. I still need written approval from the Dean's office, and they usually take a week to reply.",
+      "Aarav: Then please chase that this week. Without a venue nothing else can be locked.",
+      "Kabir: Sure, I'll email the Dean's office tomorrow and follow up in person on Friday.",
+      "Meera: On money, I've drafted a budget of 40,000 rupees for the whole event.",
+      "Meera: The college grant covers 25,000 rupees, so we need about 15,000 from sponsors to break even.",
+      "Aarav: What's the biggest line item?",
+      "Meera: Food, by far. Annapurna Caterers quoted 180 rupees per head per meal, and we need three meals plus snacks.",
+      "Rohan: Did that quote include midnight snacks? People will be coding through the night.",
+      "Meera: I don't think so. I'll ask them for a revised quote that includes a midnight snack round.",
+      "Isha: Sponsorship update. I've had calls with two companies, Nimbus Cloud and Kraftbyte.",
+      "Isha: Nimbus Cloud is interested but they want their logo on the event T-shirt and a ten-minute talk during the opening.",
+      "Aarav: The talk is fine as long as it's not a sales pitch. Logo on the T-shirt is fine too.",
+      "Isha: Kraftbyte hasn't replied since last week. I'll send them a reminder with the sponsorship deck.",
+      "Aarav: Let's talk prizes. My proposal is 10,000 rupees for first place, 6,000 for second and 4,000 for third.",
+      "Meera: That's 20,000 in prizes, which is half the budget. Can we do goodies instead of cash for third?",
+      "Aarav: Let's keep cash for now and revisit once sponsors confirm.",
+      "Kabir: What's the team size? Last year we allowed five and some teams had people who did nothing.",
+      "Aarav: Let's cap it at four members per team. Solo participants are allowed too.",
+      "Isha: Registration form should go out soon so we know numbers before ordering food.",
+      "Kabir: I'll set up the Google Form. Registration opens October 15 and closes November 10.",
+      "Rohan: My biggest worry is the Wi-Fi. The campus network blocks a lot of ports and drops when a hundred laptops connect.",
+      "Rohan: We need a dedicated router or a separate network just for the event.",
+      "Aarav: Who handles that in the IT department?",
+      "Rohan: Mr. Pillai manages the network. I'll meet him on Monday and ask about a separate SSID for the hackathon.",
+      "Aarav: Good. For judges, I'm planning to ask Professor Sharma from the CS department and Neha Gupta, the alumna who now works at a startup in Bangalore.",
+      "Isha: Neha would be great. She judged a hackathon in Pune last year.",
+      "Aarav: I'll reach out to both of them by the end of this week.",
+      "Meera: We should also think about volunteers. We need people at the help desk and for food distribution.",
+      "Kabir: I can ask the first-year members. I think we need around fifteen volunteers across both days.",
+      "Aarav: Let's do that. Kabir, put together a volunteer sign-up sheet after the registration form is live.",
+      "Rohan: One more thing, we should have a theme or tracks. Last year people were confused about what to build.",
+      "Aarav: Good point. Let's have three tracks: campus life, sustainability, and open innovation.",
+      "Isha: Sustainability could also help us pitch to sponsors who care about that.",
+      "Aarav: Alright. To recap, Kabir owns venue and registration, Meera owns budget and food, Isha owns sponsors, Rohan owns Wi-Fi, and I'll handle judges.",
+      "Aarav: Next meeting is in two weeks, October 21, same time."
+    ]
+  },
+  {
+    "id": "m2",
+    "name": "Robotics Club - Hackathon Planning #2",
+    "date": "2026-10-21",
+    "lines": [
+      "Aarav: Welcome back. This is the second hackathon planning meeting, so let's go owner by owner.",
+      "Kabir: Bad news first. Seminar Hall B is booked for the placement drive on November 22, so we lost it.",
+      "Kabir: The Dean's office offered the Main Auditorium Annex instead. It seats 150 and the approval is already in writing.",
+      "Aarav: That's actually better given the numbers. How many registrations do we have?",
+      "Kabir: 95 registrations so far, in 31 teams, and the form has been open less than a week.",
+      "Kabir: Because demand is high, I'd like to extend registration to November 15 instead of November 10.",
+      "Aarav: Agreed, extend it to November 15.",
+      "Meera: The bigger venue and more people change the budget. I've revised it from 40,000 to 55,000 rupees.",
+      "Meera: Most of the increase is food and the annex charges a 5,000 rupee cleaning fee.",
+      "Aarav: Okay. Where are we on food?",
+      "Meera: Annapurna Caterers can't do a midnight snack round, so I've switched to Spice Route Kitchen.",
+      "Meera: Spice Route quoted 160 rupees per head per meal and includes the midnight snacks.",
+      "Rohan: Cheaper and they cover the night. Nice.",
+      "Isha: Sponsors. Nimbus Cloud has confirmed 15,000 rupees in exchange for the T-shirt logo and the opening talk.",
+      "Isha: Kraftbyte officially declined. They said their budget for the quarter is already spent.",
+      "Isha: But an alum connected me to PixelForge Studios, a game studio in Hyderabad, and they want to sponsor the open innovation track.",
+      "Aarav: Great. What are they offering?",
+      "Isha: Nothing confirmed yet. I have a call with them on Thursday and will push for at least 10,000 rupees.",
+      "Aarav: With the Nimbus money in, I want to raise the first prize from 10,000 to 12,000 rupees. Second and third stay the same.",
+      "Meera: Fine by me, as long as PixelForge comes through. Otherwise we're tight.",
+      "Rohan: Wi-Fi update. Mr. Pillai approved a separate network called BuildSprint-Guest with its own bandwidth cap.",
+      "Rohan: He wants a list of MAC addresses or at least a headcount by November 18 so he can size it.",
+      "Kabir: I'll export the headcount from the form and send it to Rohan on November 16.",
+      "Aarav: Judges. Professor Sharma confirmed she will judge in person.",
+      "Aarav: Neha Gupta can only join remotely because she has a product launch that week, so she'll judge over a video call.",
+      "Isha: We should test the video setup in the annex beforehand then.",
+      "Rohan: I'll do a dry run of the projector and the call setup on November 20.",
+      "Meera: T-shirts. InkWave quoted 280 rupees each for a run of 60 shirts for volunteers and organizers.",
+      "Aarav: Only volunteers and organizers? Not participants?",
+      "Meera: Participant shirts for 150 people would cost over 40,000. We can't afford that this year.",
+      "Aarav: Okay, 60 shirts with the Nimbus logo on the back. Meera, please place the order this week.",
+      "Kabir: Volunteer sign-ups are at 12, so we need a few more. I'll post in the first-year group again.",
+      "Isha: Should we also do a pre-hackathon workshop? Some first-years have never used Git.",
+      "Rohan: I can run a one-hour Git and GitHub workshop on November 19 in the lab.",
+      "Aarav: Do it. That also helps us fill the open innovation track with better projects.",
+      "Aarav: Final recap: venue is the Main Auditorium Annex, budget is 55,000, registration closes November 15, first prize is 12,000.",
+      "Aarav: Next sync is November 4."
+    ]
+  },
+  {
+    "id": "m3",
+    "name": "Capstone Team - Sprint 4 Planning",
+    "date": "2026-09-29",
+    "lines": [
+      "Tanvi: Let's kick off sprint 4 planning for LibraTrack. The sprint goal is to get the seat booking flow working end to end.",
+      "Tanvi: That means a student can pick a seat, choose a two-hour slot, and get a confirmation.",
+      "Dev: Before we plan, there's a serious bug. Two students booked the same seat for the same slot yesterday during testing.",
+      "Dev: It's a race condition. Both requests check availability, both see the seat as free, and both insert a booking.",
+      "Arjun: Can't we just check again before inserting?",
+      "Dev: That still races. The proper fix is a unique constraint on seat ID and slot in Postgres, and handle the conflict error in the API.",
+      "Tanvi: Okay, Dev owns the double-booking fix and it's the top priority this sprint.",
+      "Nisha: On the frontend, I'll build the calendar view for picking slots. I'm planning to use react-day-picker instead of writing my own.",
+      "Tanvi: What about dark mode? The mentor asked about it last time.",
+      "Nisha: I'd like to defer dark mode. The booking flow matters more and I'm the only one on frontend.",
+      "Tanvi: Agreed, dark mode is deferred to a later sprint.",
+      "Arjun: Model update. The occupancy prediction baseline with gradient boosting is at 71 percent accuracy.",
+      "Arjun: It's mostly guessing the evening peak. I need more data, ideally the library gate entry logs.",
+      "Tanvi: Who do we ask for gate logs?",
+      "Arjun: The chief librarian, Mrs. Fernandes. I'll write her a formal request this week.",
+      "Dev: Also a reminder that we decided last sprint to stay on Postgres and not move to Firebase. The booking constraints need a relational database.",
+      "Tanvi: Yes, that decision stands. Postgres it is.",
+      "Tanvi: Deployment. Where's staging right now?",
+      "Dev: Staging is on Railway on the free tier. It's fine for now, but our credits are running low.",
+      "Tanvi: Keep an eye on that. Mentor review with Dr. Iyer is on October 10, and we must have staging up for the demo.",
+      "Nisha: What do we show Dr. Iyer?",
+      "Tanvi: The full booking flow, the double-booking fix, and Arjun's model numbers.",
+      "Arjun: I'd like to show a chart of predicted versus actual occupancy too.",
+      "Tanvi: Good. Final demo day is December 12, so we have about ten weeks left.",
+      "Dev: Should we add email confirmations this sprint?",
+      "Tanvi: Not this sprint. Email confirmations go in the backlog.",
+      "Nisha: I'll need API docs for the booking endpoints by Wednesday so I can wire up the calendar.",
+      "Dev: I'll write the OpenAPI spec for the booking endpoints by Wednesday.",
+      "Tanvi: Let's also agree on code review. Every pull request needs one approval before merging to main.",
+      "Arjun: Even for notebook changes?",
+      "Tanvi: Notebooks can skip review, but anything in the API or frontend needs one approval.",
+      "Tanvi: Recap: Dev fixes double booking and writes the API spec, Nisha builds the calendar, Arjun requests gate logs, and I'll prepare the slides for Dr. Iyer."
+    ]
+  },
+  {
+    "id": "m4",
+    "name": "Capstone Team - Sprint 5 Planning",
+    "date": "2026-10-13",
+    "lines": [
+      "Tanvi: Sprint 5 planning. First, feedback from the mentor review with Dr. Iyer on October 10.",
+      "Tanvi: Dr. Iyer liked the booking flow but asked for an admin dashboard so librarians can block seats for maintenance.",
+      "Tanvi: She also raised privacy. The gate logs contain student ID numbers, so we must not store them raw.",
+      "Arjun: Mrs. Fernandes approved the gate logs, by the way. I'll hash the student IDs with a salted SHA-256 before anything touches our database.",
+      "Tanvi: Good, Arjun owns anonymizing the gate logs.",
+      "Dev: Status on double booking: the unique constraint shipped at the end of sprint 4 and we haven't seen a duplicate since.",
+      "Arjun: With the gate logs, the model improved a lot. Adding weekday and exam-week features got us from 71 to 78 percent accuracy.",
+      "Nisha: What was the biggest gain?",
+      "Arjun: The exam-week flag. Occupancy almost doubles in the two weeks before exams.",
+      "Dev: Bad news on infrastructure. Railway credits ran out, so I moved staging to Render over the weekend.",
+      "Tanvi: Is everything working on Render?",
+      "Dev: Mostly. Cold starts take about 30 seconds on the free plan, so the first request after idle is slow.",
+      "Tanvi: Acceptable for staging. We'll warm it up before demos.",
+      "Nisha: Since booking is stable, I'd like to pick up dark mode this sprint, and do an accessibility audit with Lighthouse.",
+      "Tanvi: Yes, dark mode is now in scope for sprint 5.",
+      "Nisha: I'll also build the admin dashboard UI if Dev gives me the endpoints.",
+      "Dev: I'll build the admin endpoints for blocking and unblocking seats by October 20.",
+      "Dev: I also want to add push notifications that warn students 15 minutes before their slot expires.",
+      "Tanvi: Good idea. Dev owns notifications too, but admin endpoints come first.",
+      "Arjun: What about the chatbot feature we talked about in sprint 2?",
+      "Tanvi: Let's drop the chatbot. It's not core to seat booking and we don't have time to do it well.",
+      "Arjun: Fair, I wasn't excited about it anyway.",
+      "Tanvi: Timeline check. Demo day is still December 12, and we're setting a code freeze on December 5.",
+      "Nisha: So everything has to be merged by December 5?",
+      "Tanvi: Yes. After December 5 only bug fixes and slide changes.",
+      "Tanvi: Also, the department wants a 10-page project report submitted by December 8.",
+      "Arjun: I can write the ML section of the report.",
+      "Tanvi: Great. I'll create the report outline in our shared doc and assign sections by Friday.",
+      "Dev: Should email confirmations come back from the backlog?",
+      "Tanvi: Not yet. Push notifications cover the urgent case.",
+      "Tanvi: Recap: Arjun anonymizes logs and writes the ML section, Dev builds admin endpoints then notifications, Nisha does dark mode, accessibility and the admin UI."
+    ]
+  },
+  {
+    "id": "m5",
+    "name": "Placement Prep Group - Weekly Sync",
+    "date": "2026-10-16",
+    "lines": [
+      "Sana: Okay, this is our weekly placement prep sync. Let's start with the schedule.",
+      "Sana: Proposal: DSA practice every Tuesday evening and system design every Friday evening, both at 7 pm in the library discussion room.",
+      "Vikram: Works for me. Can we keep Saturdays for mock interviews?",
+      "Sana: Yes, Saturdays are for mocks.",
+      "Kunal: Which companies are coming first? I want to prioritize.",
+      "Priya: Amazon's online assessment is on October 30, and Atlassian is on November 4.",
+      "Priya: Atlassian also has a values interview, so we should practice behavioral questions.",
+      "Sana: Good point. Let's add one behavioral round to each mock.",
+      "Vikram: For the mocks this week, I'll interview Priya on graphs this Saturday at 10 am.",
+      "Priya: And I'll interview Kunal on dynamic programming after that, at 11.",
+      "Kunal: Feedback from last week's mock would help. What did I do wrong?",
+      "Sana: You jumped into code too quickly. Spend the first five minutes clarifying constraints and examples.",
+      "Vikram: Priya, from your last mock, you talk too fast, and you should state the time and space complexity upfront.",
+      "Priya: Fair. I'll practice explaining out loud.",
+      "Kunal: For system design, what should we read?",
+      "Vikram: Start with Designing Data-Intensive Applications, chapter 5 on replication, before Friday.",
+      "Sana: For DSA, let's all follow the Striver sheet so we're doing the same problems.",
+      "Sana: And I propose a rule: everyone solves three problems a day, and we track it in the shared Notion page.",
+      "Kunal: Three a day is a lot with assignments.",
+      "Sana: Two on assignment-heavy days is okay, but let's aim for three.",
+      "Kunal: Also, can someone review my resume? The placement cell said it's too vague.",
+      "Sana: Your bullets need numbers. Quantify the impact, like latency reduced or users served.",
+      "Sana: I'll share my resume template with everyone tonight.",
+      "Vikram: I'll review Kunal's resume once he updates it with the template.",
+      "Priya: Should we do a group mock for the Amazon OA?",
+      "Vikram: Yes, a timed 90-minute mock OA on October 26, Sunday morning.",
+      "Priya: I'll pick the problems for the mock OA from the last two years of Amazon questions.",
+      "Sana: Great. Next sync is next Thursday."
+    ]
+  },
+  {
+    "id": "m6",
+    "name": "Utsav 2026 - Fest Logistics",
+    "date": "2026-11-02",
+    "lines": [
+      "Ananya: Let's start the logistics meeting for Utsav 2026. The fest runs December 5 to 7.",
+      "Ananya: Agenda is food stalls, security, sound, parking, medical, and waste.",
+      "Zoya: Food stalls first. We have space for 18 stalls along the central lawn.",
+      "Zoya: The stall fee is 3,500 rupees for all three days, and at least four stalls must offer Jain food options.",
+      "Ananya: Why four?",
+      "Zoya: Last year people complained there was only one Jain option and it ran out by 8 pm.",
+      "Zoya: Stall applications close on November 20, and I'll publish the selected list on November 25.",
+      "Manav: Security. We'll have 24 student volunteers plus 6 professional guards from an agency called SafeHands.",
+      "Manav: Bag checks will happen at Gate 2 only. Gate 1 will be exit only after 6 pm.",
+      "Ananya: Is that enough for the celebrity night crowd?",
+      "Manav: For celebrity night I want to add four more guards, so ten in total that evening.",
+      "Harsh: Sound and stage. DecibelPro quoted 85,000 rupees for three days including the lighting rig.",
+      "Harsh: I'm negotiating them down to 75,000 by dropping the fog machines.",
+      "Ananya: Please get that in writing by next week.",
+      "Harsh: Will do. I'll get a revised written quote from DecibelPro by November 9.",
+      "Riya: Celebrity night is confirmed. The band Neon Monsoon will headline on December 6.",
+      "Riya: Their rider asks for a green room with AC and two hours of sound check on the afternoon of December 6.",
+      "Ananya: Can we give them the seminar block as a green room?",
+      "Riya: I'll ask the admin office to reserve Room S-104 as the green room.",
+      "Manav: Parking. Two-wheelers go to the north ground, and cars park at the sports complex lot.",
+      "Manav: We'll need four volunteers directing traffic at the main road between 5 and 9 pm.",
+      "Ananya: Medical?",
+      "Riya: The campus clinic will send a nurse, and we'll set up a first-aid booth near Gate 1 with an ambulance on standby on December 6.",
+      "Zoya: Waste management. We'll do three-bin segregation at every stall: wet, dry, and recyclable.",
+      "Zoya: An NGO called GreenLoop will collect the recyclables each night and send us a report on the total waste.",
+      "Ananya: I love that. Can we ban single-use plastic cups too?",
+      "Zoya: Yes, stalls must use paper or steel cups. It'll go into the stall rules.",
+      "Harsh: What's the total budget looking like?",
+      "Ananya: The fest budget from the student council is 6 lakh rupees, and sound is the biggest line after the band's fee.",
+      "Ananya: Recap: Zoya runs stalls and waste, Manav security and parking, Harsh sound, Riya the band and medical.",
+      "Ananya: We'll meet again on November 16."
+    ]
+  },
+  {
+    "id": "a1", "name": "Web Team Standup", "date": "2026-11-03",
+    "lines": [
+      "Ravi: Yesterday I finished the login page and merged it.",
+      "Sneha: I'm still stuck on the image upload bug. Files over 5 MB fail silently.",
+      "Ravi: That's probably the Nginx body size limit. I'll pair with you on it after lunch.",
+      "Om: I'll upgrade the staging server to Node 22 tonight.",
+      "Ravi: Sneha, once it's fixed, can you add a proper error message when an upload fails?",
+      "Sneha: Yes, I'll add the error message after the fix."
+    ],
+    "actionItems": [
+      { "text": "Pair with Sneha on the image upload bug", "owner": "Ravi" },
+      { "text": "Upgrade the staging server to Node 22", "owner": "Om" },
+      { "text": "Add error message when an upload fails", "owner": "Sneha" }
+    ]
+  },
+  {
+    "id": "a2", "name": "Photography Club - Exhibition Prep", "date": "2026-11-04",
+    "lines": [
+      "Lakshmi: The exhibition is on November 28 in the art gallery corridor.",
+      "Farhan: We have 42 photos submitted. We need to shortlist 25.",
+      "Lakshmi: Farhan and I will shortlist the photos by Sunday.",
+      "Gauri: Printing will cost around 150 rupees per A3 print at Shree Prints.",
+      "Lakshmi: Gauri, please get the final quote and book the printing slot.",
+      "Gauri: Okay, I'll book it by Wednesday.",
+      "Farhan: Someone should make the poster too.",
+      "Lakshmi: Pooja is good at design. I'll ask her to make the poster."
+    ],
+    "actionItems": [
+      { "text": "Shortlist 25 photos for the exhibition", "owner": "Lakshmi and Farhan" },
+      { "text": "Get final quote and book printing slot at Shree Prints", "owner": "Gauri" },
+      { "text": "Ask Pooja to make the poster", "owner": "Lakshmi" }
+    ]
+  },
+  {
+    "id": "a3", "name": "Hostel Committee", "date": "2026-11-05",
+    "lines": [
+      "Kiran: The mess food complaints have doubled this month.",
+      "Divya: Mostly about the dinner quality and the repeated menu.",
+      "Kiran: We discussed this with the warden last month and nothing changed.",
+      "Divya: I think the contractor's renewal is in January, which is our leverage.",
+      "Kiran: True. It's worth keeping in mind for the renewal discussion."
+    ],
+    "actionItems": []
+  },
+  {
+    "id": "a4", "name": "Debate Society", "date": "2026-11-05",
+    "lines": [
+      "Aditi: The inter-college debate is on December 2 at St. Xavier's.",
+      "Nikhil: We can send two teams of three.",
+      "Aditi: I'll register both teams on their portal by Friday.",
+      "Nikhil: We need practice rounds. Let's do two a week, Monday and Thursday.",
+      "Aditi: Nikhil, can you prepare motions for the practice rounds?",
+      "Nikhil: Sure, I'll send out ten motions by Sunday.",
+      "Tara: I'll book the seminar room for the practice rounds."
+    ],
+    "actionItems": [
+      { "text": "Register both teams on the debate portal", "owner": "Aditi" },
+      { "text": "Send out ten motions for practice rounds", "owner": "Nikhil" },
+      { "text": "Book the seminar room for practice rounds", "owner": "Tara" }
+    ]
+  },
+  {
+    "id": "a5", "name": "Open Source Club", "date": "2026-11-06",
+    "lines": [
+      "Yash: Hacktoberfest is over. We got 64 merged PRs from club members.",
+      "Meghna: Let's write a blog post about it.",
+      "Yash: Meghna, can you draft the blog post?",
+      "Meghna: I'll draft it by next Tuesday.",
+      "Yash: I'll collect the stats and contributor names for the post and send them to Meghna.",
+      "Sahil: We should also thank the maintainers who reviewed our PRs.",
+      "Yash: Good idea. Sahil, could you send them thank-you emails?",
+      "Sahil: Sure, I'll do that this week."
+    ],
+    "actionItems": [
+      { "text": "Draft the Hacktoberfest blog post", "owner": "Meghna" },
+      { "text": "Collect stats and contributor names and send to Meghna", "owner": "Yash" },
+      { "text": "Send thank-you emails to maintainers", "owner": "Sahil" }
+    ]
+  },
+  {
+    "id": "a6", "name": "Lab Group Sync", "date": "2026-11-06",
+    "lines": [
+      "Prof. Rao: The paper deadline for the workshop is November 30.",
+      "Ishaan: The experiments on the second dataset are still running. They'll finish by Friday.",
+      "Prof. Rao: Ishaan, once they finish, update the results table in the draft.",
+      "Ishaan: Will do.",
+      "Prof. Rao: Shreya, the related work section is thin. Please add at least five recent papers.",
+      "Shreya: Okay, I'll add them by Monday.",
+      "Prof. Rao: I'll review the full draft next Wednesday."
+    ],
+    "actionItems": [
+      { "text": "Update the results table in the draft", "owner": "Ishaan" },
+      { "text": "Add five recent papers to related work", "owner": "Shreya" },
+      { "text": "Review the full draft", "owner": "Prof. Rao" }
+    ]
+  },
+  {
+    "id": "a7", "name": "Music Club Jam Debrief", "date": "2026-11-07",
+    "lines": [
+      "Rahul: That last jam session was so much fun.",
+      "Ira: The new drummer is really good.",
+      "Rahul: We should do more acoustic sets though, the electric ones get too loud for the room.",
+      "Ira: Maybe. People did enjoy the loud ones too.",
+      "Rahul: Yeah, it's a balance."
+    ],
+    "actionItems": []
+  },
+  {
+    "id": "a8", "name": "Startup Cell - Pitch Competition", "date": "2026-11-09",
+    "lines": [
+      "Neel: The pitch competition has 14 applications.",
+      "Bhavna: We need three judges. I've already asked two angel investors.",
+      "Neel: Bhavna, can you find the third judge by Thursday?",
+      "Bhavna: Yes, I'll ask someone from the incubator.",
+      "Neel: I'll create the scoring rubric and share it with the judges.",
+      "Ojas: I was going to book the auditorium, but actually it's already reserved for us, so no need.",
+      "Neel: Great, one less thing."
+    ],
+    "actionItems": [
+      { "text": "Find the third judge", "owner": "Bhavna" },
+      { "text": "Create scoring rubric and share with judges", "owner": "Neel" }
+    ]
+  },
+  {
+    "id": "a9", "name": "Sports Committee - Cricket Tournament", "date": "2026-11-10",
+    "lines": [
+      "Varun: The inter-department cricket tournament starts November 24.",
+      "Pallavi: Eight teams have registered.",
+      "Varun: Pallavi, please make the fixture schedule and share it in the group.",
+      "Pallavi: I'll share it by Saturday.",
+      "Varun: We need new stumps and two dozen balls. Chetan, can you buy them?",
+      "Chetan: Ravi was supposed to do the shopping, but he's away, so yes, I'll buy them tomorrow.",
+      "Varun: And I'll talk to the groundsman about preparing the pitch."
+    ],
+    "actionItems": [
+      { "text": "Make and share the fixture schedule", "owner": "Pallavi" },
+      { "text": "Buy new stumps and two dozen balls", "owner": "Chetan" },
+      { "text": "Talk to the groundsman about preparing the pitch", "owner": "Varun" }
+    ]
+  },
+  {
+    "id": "a10", "name": "Coding Club - Contest Review", "date": "2026-11-10",
+    "lines": [
+      "Arnav: The weekly contest had 120 participants, our best turnout.",
+      "Simran: Problem C had a wrong test case though. Three people complained.",
+      "Arnav: Simran, please fix the test case and rejudge problem C.",
+      "Simran: I'll do it tonight.",
+      "Arnav: Also, someone posted the editorial late.",
+      "Kartik: That was me, sorry. I'll publish editorials within an hour of the contest ending from now on."
+    ],
+    "actionItems": [
+      { "text": "Fix the test case and rejudge problem C", "owner": "Simran" },
+      { "text": "Publish editorials within an hour of the contest ending", "owner": "Kartik" }
+    ]
+  },
+  {
+    "id": "a11", "name": "NSS - Blood Donation Drive", "date": "2026-11-11",
+    "lines": [
+      "Harini: The blood donation drive is on November 27 with the city blood bank.",
+      "Aman: We're aiming for 150 donors.",
+      "Harini: Aman, set up the registration form and share it with all departments.",
+      "Aman: Done by tomorrow.",
+      "Harini: We also need refreshments for donors. Juhi, please arrange juice and biscuits.",
+      "Juhi: Okay, I'll talk to the canteen.",
+      "Harini: I'll coordinate with the blood bank on the number of beds."
+    ],
+    "actionItems": [
+      { "text": "Set up registration form and share with all departments", "owner": "Aman" },
+      { "text": "Arrange juice and biscuits for donors", "owner": "Juhi" },
+      { "text": "Coordinate with the blood bank on the number of beds", "owner": "Harini" }
+    ]
+  },
+  {
+    "id": "a12", "name": "Design Review - Onboarding", "date": "2026-11-11",
+    "lines": [
+      "Mira: The new onboarding screens look good overall.",
+      "Akash: The progress bar on step three is confusing.",
+      "Mira: Agreed. Akash, can you redesign the progress bar?",
+      "Akash: I'll have a new version by Thursday.",
+      "Mira: The color contrast on the buttons fails WCAG. I'll fix the button colors myself.",
+      "Tejas: Should we user-test this?",
+      "Mira: Yes. Tejas, schedule five user tests for next week."
+    ],
+    "actionItems": [
+      { "text": "Redesign the progress bar", "owner": "Akash" },
+      { "text": "Fix the button color contrast", "owner": "Mira" },
+      { "text": "Schedule five user tests", "owner": "Tejas" }
+    ]
+  },
+  {
+    "id": "a13", "name": "Book Club", "date": "2026-11-12",
+    "lines": [
+      "Anjali: I loved the ending of this month's book.",
+      "Rohit: I found the middle part slow.",
+      "Anjali: The author's earlier book was better, I think.",
+      "Rohit: Maybe, but this one had better characters."
+    ],
+    "actionItems": []
+  },
+  {
+    "id": "a14", "name": "Quiz Club - Freshers Quiz", "date": "2026-11-12",
+    "lines": [
+      "Parth: The freshers' quiz is on November 21.",
+      "Neha: I'll set the general knowledge round.",
+      "Parth: I'll do the sports and entertainment rounds.",
+      "Neha: Who's the quizmaster?",
+      "Parth: Let's ask Aditya, he did it well last year. I'll message him tonight.",
+      "Neha: We also need a buzzer system. The old one is broken.",
+      "Parth: Let's borrow the one from the electronics club. Neha, can you ask them?",
+      "Neha: Sure."
+    ],
+    "actionItems": [
+      { "text": "Set the general knowledge round", "owner": "Neha" },
+      { "text": "Set the sports and entertainment rounds", "owner": "Parth" },
+      { "text": "Message Aditya about being quizmaster", "owner": "Parth" },
+      { "text": "Ask the electronics club to borrow their buzzer", "owner": "Neha" }
+    ]
+  },
+  {
+    "id": "a15", "name": "Alumni Relations", "date": "2026-11-13",
+    "lines": [
+      "Kavya: The alumni meet is on January 10.",
+      "Sameer: We have contact details for about 300 alumni.",
+      "Kavya: Sameer, please send the save-the-date email to all of them this week.",
+      "Sameer: Okay.",
+      "Kavya: We need a venue. I'll check if the convention hall is free.",
+      "Rhea: I can design the invitation card.",
+      "Kavya: Great, Rhea, go ahead with the invitation design."
+    ],
+    "actionItems": [
+      { "text": "Send the save-the-date email to alumni", "owner": "Sameer" },
+      { "text": "Check if the convention hall is free", "owner": "Kavya" },
+      { "text": "Design the invitation card", "owner": "Rhea" }
+    ]
+  },
+  {
+    "id": "a16", "name": "Robotics Club - Lab Inventory", "date": "2026-11-13",
+    "lines": [
+      "Rohan: I did an inventory of the robotics lab. We have 14 Arduino boards but only 3 working servo motors.",
+      "Kabir: We need servos for the line-follower workshop.",
+      "Rohan: I'll order 20 SG90 servos from Robu this week.",
+      "Kabir: Also, the soldering station is broken.",
+      "Rohan: Kabir, can you get it repaired at the electronics workshop?",
+      "Kabir: Yes, I'll take it on Monday."
+    ],
+    "actionItems": [
+      { "text": "Order 20 SG90 servos from Robu", "owner": "Rohan" },
+      { "text": "Get the soldering station repaired at the electronics workshop", "owner": "Kabir" }
+    ]
+  },
+  {
+    "id": "a17", "name": "Capstone Team - Report Sync", "date": "2026-11-14",
+    "lines": [
+      "Tanvi: The report outline is done. Everyone has their sections.",
+      "Arjun: My ML section draft is about 60 percent done.",
+      "Tanvi: Arjun, please finish the ML section by November 25.",
+      "Dev: I haven't started the architecture section.",
+      "Tanvi: Dev, start it this weekend. Include the deployment diagram.",
+      "Dev: Okay, I'll add the deployment diagram too.",
+      "Nisha: I'll write the UI and accessibility section."
+    ],
+    "actionItems": [
+      { "text": "Finish the ML section of the report", "owner": "Arjun" },
+      { "text": "Write the architecture section with the deployment diagram", "owner": "Dev" },
+      { "text": "Write the UI and accessibility section", "owner": "Nisha" }
+    ]
+  },
+  {
+    "id": "a18", "name": "Placement Cell Briefing", "date": "2026-11-14",
+    "lines": [
+      "Coordinator Das: Students must update their profiles on the placement portal by November 18.",
+      "Coordinator Das: Anyone who misses the deadline won't be eligible for December drives.",
+      "Sana: Will the portal accept PDF resumes?",
+      "Coordinator Das: Yes, PDFs under 2 MB.",
+      "Coordinator Das: Class representatives, please share this notice with your sections today."
+    ],
+    "actionItems": [
+      { "text": "Update profiles on the placement portal", "owner": "Students" },
+      { "text": "Share the notice with sections", "owner": "Class representatives" }
+    ]
+  },
+  {
+    "id": "a19", "name": "Drama Club - Play Rehearsals", "date": "2026-11-15",
+    "lines": [
+      "Sneha: The play is on December 6 during Utsav.",
+      "Kunal: Rehearsals are not going well. Half the cast misses them.",
+      "Sneha: From now on rehearsals are mandatory on Tuesday and Thursday.",
+      "Kunal: I'll make an attendance sheet and track it.",
+      "Sneha: We also need costumes. Isha, can you get a quote from the costume rental place?",
+      "Isha: I'll get it by Friday."
+    ],
+    "actionItems": [
+      { "text": "Make an attendance sheet and track rehearsal attendance", "owner": "Kunal" },
+      { "text": "Get a quote from the costume rental place", "owner": "Isha" }
+    ]
+  },
+  {
+    "id": "a20", "name": "Robotics Club - Finance Sync", "date": "2026-11-16",
+    "lines": [
+      "Meera: The hackathon reimbursements are pending with accounts.",
+      "Aarav: How much is pending?",
+      "Meera: About 18,000 rupees across six bills.",
+      "Aarav: Meera, submit all the bills to the accounts office by Wednesday.",
+      "Meera: I'll do it, but I need the original Spice Route Kitchen invoice from Kabir.",
+      "Kabir: I'll give you the invoice tomorrow."
+    ],
+    "actionItems": [
+      { "text": "Submit all the bills to the accounts office", "owner": "Meera" },
+      { "text": "Give the Spice Route Kitchen invoice to Meera", "owner": "Kabir" }
+    ]
+  },
+  {
+    "id": "a21", "name": "Utsav Volunteer Briefing", "date": "2026-11-17",
+    "lines": [
+      "Manav: This session is about volunteer shifts for Utsav.",
+      "Manav: Shifts are four hours long, and each volunteer does two shifts across the three days.",
+      "Volunteer: Do we get food during shifts?",
+      "Manav: Yes, every volunteer gets a meal coupon per shift.",
+      "Volunteer: What if someone can't make their shift?",
+      "Manav: Swap with another volunteer and tell the shift lead."
+    ],
+    "actionItems": []
+  },
+  {
+    "id": "a22", "name": "Research Reading Group", "date": "2026-11-17",
+    "lines": [
+      "Shreya: This week's paper is on retrieval-augmented generation.",
+      "Ishaan: I'll present the method section.",
+      "Shreya: I'll present the experiments.",
+      "Ishaan: Someone should prepare discussion questions.",
+      "Shreya: Let's ask Kabir. Actually no, he's busy with the hackathon. I'll do the questions myself."
+    ],
+    "actionItems": [
+      { "text": "Present the method section", "owner": "Ishaan" },
+      { "text": "Present the experiments", "owner": "Shreya" },
+      { "text": "Prepare discussion questions", "owner": "Shreya" }
+    ]
+  },
+  {
+    "id": "a23", "name": "E-Cell Newsletter", "date": "2026-11-18",
+    "lines": [
+      "Bhavna: The November newsletter goes out on November 30.",
+      "Neel: I'll write the founder interview piece.",
+      "Bhavna: Ojas, can you compile the upcoming events list?",
+      "Ojas: Yes, by November 25.",
+      "Bhavna: I'll handle the final layout in Canva."
+    ],
+    "actionItems": [
+      { "text": "Write the founder interview piece", "owner": "Neel" },
+      { "text": "Compile the upcoming events list", "owner": "Ojas" },
+      { "text": "Do the final newsletter layout in Canva", "owner": "Bhavna" }
+    ]
+  },
+  {
+    "id": "a24", "name": "CS Department Meeting", "date": "2026-11-18",
+    "lines": [
+      "HOD: The semester exams start on December 15.",
+      "HOD: The timetable will be released by the exam cell, not by us.",
+      "Faculty: Will the lab exams be before or after?",
+      "HOD: Before, in the week of December 8. Details to follow from the exam cell."
+    ],
+    "actionItems": []
+  },
+  {
+    "id": "a25", "name": "Hackathon Day-Of Briefing", "date": "2026-11-21",
+    "lines": [
+      "Aarav: Tomorrow's the big day. Volunteers report at 7:30 am at the annex.",
+      "Kabir: I'll be at the registration desk with the printed participant list.",
+      "Rohan: I'll reach at 7 to set up the BuildSprint-Guest network and test it.",
+      "Meera: Spice Route delivers breakfast at 8:30. I'll receive it and check the count.",
+      "Aarav: Isha, please bring the Nimbus banners from the club room.",
+      "Isha: Got it."
+    ],
+    "actionItems": [
+      { "text": "Run the registration desk with the printed participant list", "owner": "Kabir" },
+      { "text": "Set up and test the BuildSprint-Guest network", "owner": "Rohan" },
+      { "text": "Receive the breakfast delivery and check the count", "owner": "Meera" },
+      { "text": "Bring the Nimbus banners from the club room", "owner": "Isha" }
+    ]
+  },
+  {
+    "id": "a26", "name": "Placement Prep - Mock Debrief", "date": "2026-10-25",
+    "lines": [
+      "Vikram: Priya's graphs mock went well. She stated complexity upfront this time.",
+      "Priya: Kunal's DP mock was rough. He struggled with the state definition.",
+      "Kunal: Yeah, I need more DP practice. I'll do the Striver DP section this week.",
+      "Sana: Let's do another DP mock next Saturday. Priya, you interview Kunal again.",
+      "Priya: Sure."
+    ],
+    "actionItems": [
+      { "text": "Do the Striver DP section", "owner": "Kunal" },
+      { "text": "Interview Kunal in another DP mock next Saturday", "owner": "Priya" }
+    ]
+  },
+  {
+    "id": "a27", "name": "Utsav Sponsorship Sync", "date": "2026-11-08",
+    "lines": [
+      "Ananya: We've raised 2.4 lakh rupees in sponsorship so far.",
+      "Harsh: The cafe chain BrewHaus wants a stall plus banner rights.",
+      "Ananya: Harsh, send BrewHaus the sponsorship contract.",
+      "Harsh: I'll send it today.",
+      "Riya: Neon Monsoon's manager wants half the fee in advance.",
+      "Ananya: I'll get the advance approved by the student council."
+    ],
+    "actionItems": [
+      { "text": "Send BrewHaus the sponsorship contract", "owner": "Harsh" },
+      { "text": "Get the band's advance approved by the student council", "owner": "Ananya" }
+    ]
+  },
+  {
+    "id": "a28", "name": "IT Helpdesk Sync", "date": "2026-11-12",
+    "lines": [
+      "Mr. Pillai: The hostel Wi-Fi outage last week was caused by a failed core switch.",
+      "Joseph: The replacement switch arrived yesterday.",
+      "Mr. Pillai: Joseph, install it on Saturday night when usage is low.",
+      "Joseph: Okay.",
+      "Mr. Pillai: I'll send an outage notice to all hostels on Friday."
+    ],
+    "actionItems": [
+      { "text": "Install the replacement switch on Saturday night", "owner": "Joseph" },
+      { "text": "Send an outage notice to all hostels", "owner": "Mr. Pillai" }
+    ]
+  },
+  {
+    "id": "a29", "name": "Class Representatives Meeting", "date": "2026-11-19",
+    "lines": [
+      "Arjun: Students want the assignment deadlines spread out. Three are due the same week.",
+      "Prof. Menon: I'll talk to the other faculty about staggering the deadlines.",
+      "Arjun: Also the projector in Room 204 is broken.",
+      "Prof. Menon: Arjun, please raise a ticket with the maintenance office.",
+      "Arjun: I'll raise it today."
+    ],
+    "actionItems": [
+      { "text": "Talk to other faculty about staggering assignment deadlines", "owner": "Prof. Menon" },
+      { "text": "Raise a maintenance ticket for the Room 204 projector", "owner": "Arjun" }
+    ]
+  },
+  {
+    "id": "a30", "name": "Gaming Club Debrief", "date": "2026-11-19",
+    "lines": [
+      "Zaid: The Valorant tournament was chaotic.",
+      "Ritu: Mostly because the bracket kept changing.",
+      "Zaid: Next time we lock the bracket a day before.",
+      "Ritu: I can build a simple bracket page on our club site.",
+      "Zaid: Go for it, Ritu."
+    ],
+    "actionItems": [
+      { "text": "Build a bracket page on the club site", "owner": "Ritu" }
+    ]
+  }
+]
