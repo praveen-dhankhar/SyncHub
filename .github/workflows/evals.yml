@@ -1,0 +1,82 @@
+name: LLM evals
+
+# Live LLM evals (NVIDIA API): retrieval (Recall@k / MRR per strategy), answer
+# faithfulness + citations (LLM judge), action-item precision/recall.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - backend/src/ai/**
+      - backend/src/services/rag.service.ts
+      - backend/prisma/migrations/**
+      - .github/workflows/evals.yml
+  pull_request:
+    paths:
+      - backend/src/ai/**
+      - backend/src/services/rag.service.ts
+      - backend/prisma/migrations/**
+      - .github/workflows/evals.yml
+
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: synchub_eval
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/synchub_eval
+      EVAL_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/synchub_eval
+      # After the first green run, set these just under the baseline to fail on regressions:
+      # EVAL_MIN_RECALL_AT_5: "0.90"
+      # EVAL_MIN_FAITHFULNESS: "0.90"
+      # EVAL_MIN_ACTION_F1: "0.80"
+    steps:
+      - name: Check for NVIDIA key
+        id: key
+        run: |
+          if [ -z "$NVIDIA_API_KEY" ]; then
+            echo "::notice::NVIDIA_API_KEY secret not set (or fork PR); skipping live evals."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.key.outputs.run == 'true'
+        uses: actions/checkout@v4
+      - if: steps.key.outputs.run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - if: steps.key.outputs.run == 'true'
+        working-directory: backend
+        run: |
+          npm ci
+          npx prisma generate
+          npx prisma migrate deploy
+      - if: steps.key.outputs.run == 'true'
+        working-directory: backend
+        run: npm run eval -- all
+      - if: always() && steps.key.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: backend/eval-results.json
+          if-no-files-found: ignore
