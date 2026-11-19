@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowUpRight, Brain, Calendar, Loader2, Search, Sparkles } from "lucide-react";
+import { ArrowUpRight, Brain, Calendar, Loader2, RotateCcw, Search, Sparkles } from "lucide-react";
 import { apiRequest } from "@/lib/api";
 import { AppShell } from "@/components/app-shell";
 
@@ -20,10 +20,12 @@ type AskResponse = {
     citations: AskCitation[];
 };
 
+type Turn = { query: string; result: AskResponse };
+
 export default function AskSyncHubPage() {
     const router = useRouter();
     const [query, setQuery] = useState("");
-    const [result, setResult] = useState<AskResponse | null>(null);
+    const [turns, setTurns] = useState<Turn[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
@@ -34,14 +36,25 @@ export default function AskSyncHubPage() {
         setLoading(true);
         setError(null);
         try {
-            const data = await apiRequest("/ai/ask", { query: trimmed }, "POST");
-            setResult(data);
+            // Server is stateless: send prior turns so follow-ups ("what about the second one?") resolve.
+            const history = turns.flatMap((turn) => [
+                { role: "user", text: turn.query },
+                { role: "model", text: turn.result.answer },
+            ]);
+            const data: AskResponse = await apiRequest("/ai/ask", { query: trimmed, history }, "POST");
+            setTurns((prev) => [...prev, { query: trimmed, result: data }]);
+            setQuery("");
         } catch (err: unknown) {
             setError(err instanceof Error ? err.message : "Ask SyncHub is unavailable");
-            setResult(null);
         } finally {
             setLoading(false);
         }
+    };
+
+    const reset = () => {
+        setTurns([]);
+        setError(null);
+        setQuery("");
     };
 
     const isMac = typeof navigator !== "undefined" && /Mac/.test(navigator.userAgent);
@@ -70,7 +83,7 @@ export default function AskSyncHubPage() {
                                     void submit();
                                 }
                             }}
-                            placeholder="What did we decide about the launch plan?"
+                            placeholder={turns.length ? "Ask a follow-up..." : "What did we decide about the launch plan?"}
                             className="w-full min-h-[56px] max-h-32 resize-none rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3.5 pr-28 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/50 outline-none transition-all focus:border-[var(--signal-cyan)] focus:shadow-[0_0_0_3px_rgba(0,217,245,0.1)]"
                             style={{ fontFamily: "var(--font-geist), var(--font-body), ui-sans-serif, system-ui, sans-serif" }}
                             maxLength={1000}
@@ -93,10 +106,30 @@ export default function AskSyncHubPage() {
                         </div>
                     </div>
 
-                    <p className="mt-2 text-[10px] text-[var(--text-muted)]" style={{ fontFamily: "var(--font-geist), var(--font-body), ui-sans-serif, system-ui, sans-serif" }}>
-                        Answers use only meetings you participated in.
-                    </p>
+                    <div className="mt-2 flex items-center justify-between gap-3">
+                        <p className="text-[10px] text-[var(--text-muted)]" style={{ fontFamily: "var(--font-geist), var(--font-body), ui-sans-serif, system-ui, sans-serif" }}>
+                            Answers use only meetings you participated in.
+                        </p>
+                        {turns.length > 0 && (
+                            <button
+                                type="button"
+                                onClick={reset}
+                                className="flex items-center gap-1 text-[10px] text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
+                            >
+                                <RotateCcw size={10} />
+                                New conversation
+                            </button>
+                        )}
+                    </div>
                 </section>
+
+                {/* ── Conversation ── */}
+                {turns.map((turn, index) => (
+                    <div key={index} className="space-y-3">
+                        <p className="text-sm font-medium text-[var(--text-secondary)]">{turn.query}</p>
+                        <AnswerCard result={turn.result} />
+                    </div>
+                ))}
 
                 {/* ── Loading State ── */}
                 {loading && (
@@ -124,7 +157,7 @@ export default function AskSyncHubPage() {
                 )}
 
                 {/* ── Empty State ── */}
-                {!loading && !error && !result && (
+                {!loading && !error && turns.length === 0 && (
                     <section className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-10 text-center">
                         <Brain size={36} className="mx-auto mb-3 text-[var(--text-muted)] opacity-25" />
                         <p className="text-sm font-medium text-[var(--text-muted)]">Ask a question to search completed meetings.</p>
@@ -132,70 +165,73 @@ export default function AskSyncHubPage() {
                     </section>
                 )}
 
-                {/* ── Answer Surface ── */}
-                {result && !loading && (
-                    <section className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-elevated)] border-l-2 border-l-[var(--state-ai)]">
-                        <div className="border-b border-[var(--border-subtle)] px-5 py-4 flex items-center gap-2">
-                            <div className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--state-ai-dim)]">
-                                <Sparkles size={12} className="text-[var(--state-ai)]" />
-                            </div>
-                            <h2 className="text-sm font-medium text-[var(--text-primary)]" style={{ fontFamily: "var(--font-geist), var(--font-body), ui-sans-serif, system-ui, sans-serif" }}>
-                                Answer
-                            </h2>
-                        </div>
-                        <div className="space-y-5 p-5">
-                            <p className="text-sm leading-relaxed text-[var(--text-primary)] whitespace-pre-wrap" style={{ fontFamily: "var(--font-geist), var(--font-body), ui-sans-serif, system-ui, sans-serif" }}>
-                                {result.answer}
-                            </p>
-
-                            {result.citations.length > 0 ? (
-                                <div className="space-y-3">
-                                    <h3
-                                        className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"
-                                        style={{ fontFamily: "var(--font-geist-mono), ui-monospace, monospace" }}
-                                    >
-                                        Sources
-                                    </h3>
-                                    <div className="space-y-2">
-                                        {result.citations.map((citation, index) => (
-                                            <Link
-                                                key={`${citation.roomId}-${citation.chunkStartMs}-${index}`}
-                                                href={citationHref(citation)}
-                                                className="group flex items-start gap-3 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-void)] p-3.5 transition-colors hover:border-[var(--signal-cyan)]/30"
-                                            >
-                                                <div className="flex-1 min-w-0">
-                                                    <div className="mb-1 flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)]">
-                                                        <Calendar size={12} className="text-[var(--signal-cyan)] shrink-0" />
-                                                        {citation.roomName}
-                                                    </div>
-                                                    <p
-                                                        className="mb-1.5 text-[10px] text-[var(--text-muted)]"
-                                                        style={{ fontFamily: "var(--font-geist-mono), ui-monospace, monospace" }}
-                                                    >
-                                                        {formatRange(citation)}
-                                                    </p>
-                                                    <p className="line-clamp-3 text-xs leading-relaxed text-[var(--text-primary)]">
-                                                        {citation.snippet}
-                                                    </p>
-                                                </div>
-                                                <ArrowUpRight
-                                                    size={14}
-                                                    className="mt-0.5 shrink-0 text-[var(--signal-cyan)] opacity-0 transition-opacity group-hover:opacity-100"
-                                                />
-                                            </Link>
-                                        ))}
-                                    </div>
-                                </div>
-                            ) : (
-                                <div className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-void)] px-4 py-3 text-xs text-[var(--text-muted)]">
-                                    No citations were returned for this answer.
-                                </div>
-                            )}
-                        </div>
-                    </section>
-                )}
             </div>
         </AppShell>
+    );
+}
+
+function AnswerCard({ result }: { result: AskResponse }) {
+    return (
+        <section className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-elevated)] border-l-2 border-l-[var(--state-ai)]">
+            <div className="border-b border-[var(--border-subtle)] px-5 py-4 flex items-center gap-2">
+                <div className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--state-ai-dim)]">
+                    <Sparkles size={12} className="text-[var(--state-ai)]" />
+                </div>
+                <h2 className="text-sm font-medium text-[var(--text-primary)]" style={{ fontFamily: "var(--font-geist), var(--font-body), ui-sans-serif, system-ui, sans-serif" }}>
+                    Answer
+                </h2>
+            </div>
+            <div className="space-y-5 p-5">
+                <p className="text-sm leading-relaxed text-[var(--text-primary)] whitespace-pre-wrap" style={{ fontFamily: "var(--font-geist), var(--font-body), ui-sans-serif, system-ui, sans-serif" }}>
+                    {result.answer}
+                </p>
+
+                {result.citations.length > 0 ? (
+                    <div className="space-y-3">
+                        <h3
+                            className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"
+                            style={{ fontFamily: "var(--font-geist-mono), ui-monospace, monospace" }}
+                        >
+                            Sources
+                        </h3>
+                        <div className="space-y-2">
+                            {result.citations.map((citation, index) => (
+                                <Link
+                                    key={`${citation.roomId}-${citation.chunkStartMs}-${index}`}
+                                    href={citationHref(citation)}
+                                    className="group flex items-start gap-3 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-void)] p-3.5 transition-colors hover:border-[var(--signal-cyan)]/30"
+                                >
+                                    <div className="flex-1 min-w-0">
+                                        <div className="mb-1 flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)]">
+                                            <Calendar size={12} className="text-[var(--signal-cyan)] shrink-0" />
+                                            <span className="text-[var(--text-muted)]">[{index + 1}]</span>
+                                            {citation.roomName}
+                                        </div>
+                                        <p
+                                            className="mb-1.5 text-[10px] text-[var(--text-muted)]"
+                                            style={{ fontFamily: "var(--font-geist-mono), ui-monospace, monospace" }}
+                                        >
+                                            {formatRange(citation)}
+                                        </p>
+                                        <p className="line-clamp-3 text-xs leading-relaxed text-[var(--text-primary)]">
+                                            {citation.snippet}
+                                        </p>
+                                    </div>
+                                    <ArrowUpRight
+                                        size={14}
+                                        className="mt-0.5 shrink-0 text-[var(--signal-cyan)] opacity-0 transition-opacity group-hover:opacity-100"
+                                    />
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+                ) : (
+                    <div className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-void)] px-4 py-3 text-xs text-[var(--text-muted)]">
+                        No citations were returned for this answer.
+                    </div>
+                )}
+            </div>
+        </section>
     );
 }
 

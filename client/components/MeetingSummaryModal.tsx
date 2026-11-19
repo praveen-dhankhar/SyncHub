@@ -174,7 +174,7 @@ export function MeetingSummaryModal({ isOpen, onClose, transcript, duration, par
                 {/* Footer */}
                 {summaryData && (
                     <div className="p-4 border-t border-[rgb(255_255_255/0.06)] flex items-center justify-between shrink-0">
-                        <p className="text-[10px] text-[#8b8b9a]" style={{ fontFamily: "var(--font-geist-mono), ui-monospace, monospace" }}>Powered by Gemini AI</p>
+                        <p className="text-[10px] text-[#8b8b9a]" style={{ fontFamily: "var(--font-geist-mono), ui-monospace, monospace" }}>Powered by NVIDIA NIM AI</p>
                         <div className="flex items-center gap-2">
                             <button
                                 onClick={handleCopy}
