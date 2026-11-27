@@ -17,7 +17,10 @@ WORKDIR /app
 
 # Copy package files first (Docker cache optimization)
 COPY package.json package-lock.json* ./
-RUN npm ci
+# mediasoup only ships linux-x64-kernel6 prebuilts; otherwise it compiles with
+# meson -j <all host cores> (from CPU affinity) and OOMs Render's 8Gi build.
+# taskset caps the cores it sees; --foreground-scripts logs which path it took.
+RUN taskset -c 0-3 npm ci --foreground-scripts
 
 # Copy Prisma schema + config and generate client
 COPY prisma ./prisma/
